@@ -1,0 +1,29 @@
+[package]
+name = "tdf-stock"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "tdf-stock"
+path = "../reader.rs"
+
+[features]
+default = ["stock"]
+stock = []
+
+[dependencies]
+blake3 = "1.8"
+bytemuck = "1"
+mimalloc = { version = "0.1", default-features = false }
+rayon = "1"
+mzdata = { path = "../../mzdata", default-features = false, features = ["bruker_tdf", "miniz_oxide"] }
+# Name the exact same transitive types as mzdata, without constructing a second reader.
+timsrust = { version = "0.4.1", default-features = false, features = ["tdf"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"

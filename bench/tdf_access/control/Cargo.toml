@@ -1,0 +1,27 @@
+[package]
+name = "tdf-control"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "tdf-control"
+path = "../reader.rs"
+
+[features]
+default = []
+stock = []
+
+[dependencies]
+blake3 = "1.8"
+bytemuck = "1"
+mimalloc = { version = "0.1", default-features = false }
+rayon = "1"
+timsrust = { path = "../../mumdia/rust/mumdia/vendor/timsrust", default-features = false, features = ["tdf"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"
